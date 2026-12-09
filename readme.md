@@ -12,13 +12,6 @@ This template follows the `PITCHME.md` convention introduced by GitPitch.
 > [!NOTE]
 > **GitPitch in a nutshell:** GitPitch was a service that turned any git repository containing a `PITCHME.md` file into an online slideshow — slides were written in plain markdown and versioned alongside your code. It was discontinued in 2021, but the idea lives on here: keep your deck in `pitchme.md`, push, and let Marp and GitHub Actions do the rest.
 
-| GitPitch | Marp |
-| --- | --- |
-| `---` horizontal slide separator | `---` slide separator |
-| `+++` vertical slide separator | not supported, slides are linear |
-| `Note:` speaker notes | `<!-- html comments -->` speaker notes |
-| `PITCHME.yaml` settings (theme, slide numbers, …) | front-matter [directives][marp_directives_url] in `pitchme.md` (`theme`, `paginate`, …) and an optional `.marprc.yml`, see [configure](#configure) |
-
 ## Instructions
 1. Navigate to the main page of this template repository.
 2. Above the file list, click **Use this template → Create a new repository**.
