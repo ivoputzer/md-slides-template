@@ -3,11 +3,11 @@ on:
   push:
     branches:
     - master
-permissions:
-  contents: write
 jobs:
   github_release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-node@v7
@@ -44,32 +44,39 @@ jobs:
           --notes "$NOTES"
   github_page:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-node@v7
       with:
         node-version: lts/*
+    - name: Configure pages
+      uses: actions/configure-pages@v6
+      id: pages
     - name: Build png
       run: |
-        npx @marp-team/marp-cli@latest pitchme.md --allow-local-files --output ${{ github.sha }}.png --image png
+        npx @marp-team/marp-cli@latest pitchme.md --allow-local-files --output _site/${{ github.sha }}.png --image png
     - name: Save png
       uses: actions/upload-artifact@v7
       with:
         name: ${{ github.sha }}.png
-        path: ${{ github.sha }}.png
+        path: _site/${{ github.sha }}.png
     - name: Build html
+      env:
+        BASE_URL: ${{ steps.pages.outputs.base_url }}
       run: |
-        npx @marp-team/marp-cli@latest pitchme.md --output index.html --url "https://${GITHUB_REPOSITORY%/*}.github.io/${GITHUB_REPOSITORY#*/}/" --og-image "https://${GITHUB_REPOSITORY%/*}.github.io/${GITHUB_REPOSITORY#*/}/${{ github.sha}}.png"
+        npx @marp-team/marp-cli@latest pitchme.md --output _site/index.html --url "$BASE_URL/" --og-image "$BASE_URL/${{ github.sha }}.png"
+        cp -r data _site/data
+    - name: Upload pages artifact
+      uses: actions/upload-pages-artifact@v5
+      with:
+        path: _site
     - name: Deploy
-      run: |
-        git config user.name ${{ github.event.pusher.name }}
-        git config user.email ${{ github.event.pusher.email }}
-
-        git checkout --orphan gh-pages
-        git add .
-
-        git commit -m "publish ${{ github.sha }} to github pages"
-        git push https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git gh-pages --force
-
-        curl -sL -X POST -H "Content-Type: application/json" -H "Accept: application/vnd.github.switcheroo-preview+json" -H "Authorization: token ${{ github.token}}" https://api.github.com/repos/${{ github.repository }}/pages/builds
-        ## Even though this might respond with an error it manages to trigger a github-pages deployment 🤞
+      uses: actions/deploy-pages@v5
+      id: deployment
