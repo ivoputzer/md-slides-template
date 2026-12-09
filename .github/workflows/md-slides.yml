@@ -26,7 +26,7 @@ jobs:
       run: |
         npx @marp-team/marp-cli pitchme.md --pdf --allow-local-files --output ${{ github.sha }}.pdf
     - name: Save pdf
-      uses: actions/upload-artifact@v1
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ github.sha }}.pdf
         path: ${{ github.sha }}.pdf
@@ -44,7 +44,7 @@ jobs:
       run: |
         npx @marp-team/marp-cli pitchme.md --pptx --allow-local-files --output ${{ github.sha }}.pptx
     - name: Save pptx
-      uses: actions/upload-artifact@v1
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ github.sha }}.pptx
         path: ${{ github.sha }}.pptx
@@ -69,7 +69,7 @@ jobs:
       run: |
         npx @marp-team/marp-cli pitchme.md --allow-local-files --output ${{ github.sha }}.png --image png
     - name: Save png
-      uses: actions/upload-artifact@v1
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ github.sha }}.png
         path: ${{ github.sha }}.png
