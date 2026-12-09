@@ -46,6 +46,13 @@ The `md-slides` workflow runs on every push to any branch, and manually via **Ru
 
 On any other branch the workflow stops after `build`: download the `slides` artifact from the run summary to review your changes before merging.
 
+## Preview locally
+Install the [Marp for VS Code][marp_vscode_url] extension for a live side-by-side preview, or use the Marp CLI (requires Node.js and a Chromium based browser):
+```bash
+npx @marp-team/marp-cli@latest --preview --watch pitchme.md
+npx @marp-team/marp-cli@latest --pdf --allow-local-files pitchme.md
+```
+
 > [!NOTE]
 > Repositories created from a template have GitHub Actions enabled by default. If yours doesn't (e.g. a fork or an organization policy), enable them under **Settings → Actions → General**. The workflow declares its own `permissions`, so the default read-only `GITHUB_TOKEN` setting can stay as it is, unless your organization restricts it.
 
@@ -79,3 +86,4 @@ Eventually consider submitting a [Pull Request](https://docs.github.com/en/pull-
 [deployments_url]: https://github.com/ivoputzer/md-slides-template/deployments
 [marp_url]: https://marp.app
 [marp_directives_url]: https://marpit.marp.app/directives
+[marp_vscode_url]: https://marketplace.visualstudio.com/items?itemName=marp-team.marp-vscode
