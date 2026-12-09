@@ -6,7 +6,16 @@
 
 **Is used to deliver [Marp][marp_url] presentations quickly.** When you push to `master` this workflow will render your slides, create a [release][releases_url] and [deploy][deployments_url] your [page][page_url] automatically without any additional configuration.
 
-This template follows the `PITCHME.md` convention introduced by [GitPitch][gitpitch_url].
+This template follows the `PITCHME.md` convention introduced by GitPitch.
+
+> **GitPitch in a nutshell:** GitPitch was a service that turned any git repository containing a `PITCHME.md` file into an online slideshow — slides were written in plain markdown and versioned alongside your code. It was discontinued in 2021, but the idea lives on here: keep your deck in `pitchme.md`, push, and let Marp and GitHub Actions do the rest.
+
+| GitPitch | Marp |
+| --- | --- |
+| `---` horizontal slide separator | `---` slide separator |
+| `+++` vertical slide separator | not supported, slides are linear |
+| `Note:` speaker notes | `<!-- html comments -->` speaker notes |
+| `PITCHME.yaml` settings (theme, slide numbers, …) | front-matter [directives][marp_directives_url] in `pitchme.md` (`theme`, `paginate`, …) |
 
 ## Instructions
 1. Navigate to the main page of this template repository.
@@ -46,4 +55,4 @@ Eventually consider submitting a [Pull Request](https://help.github.com/en/githu
 [releases_url]: https://github.com/ivoputzer/md-slides-template/releases
 [deployments_url]: https://github.com/ivoputzer/md-slides-template/deployments
 [marp_url]: https://marp.app
-[gitpitch_url]: https://gitpitch.com/docs/getting-started/pitchme
+[marp_directives_url]: https://marpit.marp.app/directives
