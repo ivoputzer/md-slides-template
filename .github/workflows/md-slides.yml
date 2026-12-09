@@ -7,10 +7,10 @@ jobs:
   github_release:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@v7
       with:
         ref: refs/heads/master
-    - uses: actions/setup-node@master
+    - uses: actions/setup-node@v7
       with:
         node-version: 13.x
     - name: Release
@@ -63,10 +63,10 @@ jobs:
   github_page:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@v7
       with:
         ref: refs/heads/master
-    - uses: actions/setup-node@master
+    - uses: actions/setup-node@v7
       with:
         node-version: 13.x
     - name: Build png
