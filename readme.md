@@ -27,6 +27,17 @@ This template follows the `PITCHME.md` convention introduced by GitPitch.
 
 These steps will bootstrap your presentation using this template.
 
+## Setup
+GitHub Pages has to be enabled once per repository, otherwise the `pages` job fails:
+1. Go to **Settings → Pages**.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+
+   ![Use GitHub Actions](data/use-github-actions.png)
+3. Push a commit or re-run the workflow from the **Actions** tab (**md-slides → Run workflow**).
+
+> [!NOTE]
+> Repositories created from a template have GitHub Actions enabled by default. If yours doesn't (e.g. a fork or an organization policy), enable them under **Settings → Actions → General**. The workflow declares its own `permissions`, so the default read-only `GITHUB_TOKEN` setting can stay as it is, unless your organization restricts it.
+
 ## Pull changes
 Setup `upstream` to whatever name you want
 ```bash
