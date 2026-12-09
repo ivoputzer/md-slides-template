@@ -1,29 +1,49 @@
 ---
 marp: true
 theme: uncover
-class: invert
-paginate: true
-footer: md-slides-template
 title: md-slides-template
 description: This is an example slide deck created with md-slides-template
+footer: md-slides-template
+paginate: false
 ---
 
-<style>
-h1, h2 {
-  color: #e879f9;
-}
-</style>
-
-<!-- _paginate: skip -->
 <!-- _footer: '' -->
-
-![bg left](data/tunnel.webp)
 
 # MD-SLIDES TEMPLATE
 
-![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/ivoputzer/md-slides-template/md-slides.yml?branch=main&style=for-the-badge) ![GitHub Pages](https://img.shields.io/static/v1?style=for-the-badge&label=pages&message=online&color=success) ![GitHub Releases](https://img.shields.io/github/v/release/ivoputzer/md-slides-template?style=for-the-badge&label=releases)
+![bg left](https://gravatar.com/avatar/5d34a6bf73323076e6c8ddfd10831c90?s=1024)
 
-This slide deck is made with ❤️ using [marp](https://marp.app), [releases](https://github.com/ivoputzer/md-slides-template/releases), and [pages](https://github.com/ivoputzer/md-slides-template/deployments).
+![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/ivoputzer/md-slides-template/md-slides.yml?branch=main&style=for-the-badge&logo=github) ![GitHub Pages](https://img.shields.io/static/v1?style=for-the-badge&label=pages&message=online&color=success&logo=github) ![GitHub Release](https://img.shields.io/github/v/release/ivoputzer/md-slides-template?style=for-the-badge&logo=github)
+
+This slide deck is made with ❤️ using [marp](https://marp.app), [releases](https://github.com/ivoputzer/md-slides-template/releases), and [pages](https://github.com/ivoputzer/md-slides-template/deployments)
+
+---
+
+<!-- _footer: '' -->
+
+![bg right](data/keyboard.webp)
+
+### PITCHME.md
+
+```md
+---
+marp: true
+---
+
+# First Slide
+
+- hello
+- world
+
+---
+
+## Next Slide
+
+Lorem ipsum dolor sit amet, consectetur
+adipiscing elit.
+
+<!-- speaker notes -->
+```
 
 <!--
 Speaker notes live in html comments like this one.
@@ -32,67 +52,64 @@ They show up in the presenter view and are exported as a txt file with every rel
 
 ---
 
-![bg right](data/keyboard.webp)
+![bg left](data/stairs.webp)
+![bg left grayscale](data/stairs.webp)
 
-## write markdown
+###  Images
 
-```md
-# a slide
+> That live in `data/` get embedded to **pdf**, **pptx** and **html** directly, but URLs work too!
 
----
 
-# another slide
-```
+• • •
+<small>
 
-<!-- slides are separated by three dashes -->
+**WebP** keeps the repository and the slides light!
+</small>
 
----
 
-![bg right](data/stairs.webp)
-
-## images
-
-live in `data/` and are embedded in the pdf, pptx and html
-
-<!-- prefer webp, it keeps the repository and the pages site light -->
+<!--
+Every change you make stays version controlled!
+-->
 
 ---
 
-![bg right grayscale contrast:1.1 brightness:0.9](data/stairs.webp)
+![bg right](data/tunnel.webp)
+![bg right grayscale](data/tunnel.webp)
 
-## image filters
+##### STYLES CAN BE APPLIED ON THE FLY
 
-```md
-![bg right grayscale](data/stairs.webp)
-```
+•••
 
-also `blur`, `sepia`, `hue-rotate`, `opacity`, …
+**CSS**
+**Image Modifiers 👉**
 
----
-
-## custom css
-
-```html
-<style>
-h1, h2 {
-  color: #e879f9;
-}
-</style>
-```
-
-<!-- a <style> tag anywhere in the deck applies to all slides, use <style scoped> for a single slide -->
+<!--
+And there's many customizations you can apply so your slide deck stays yours!
+-->
 
 ---
 
-![bg](data/typing.webp)
+![bg left](data/typing.webp)
 
 <!-- _class: invert lead -->
-<!-- _footer: '' -->
 
-# push to deploy 🚀
+# PUSH
+# DEPLOY
+# TALK 🎙️
+
+<!--
+Best part? It get's shipped in minutes once you push!
+-->
 
 ---
 
-## download
 
-[PITCHME.pdf](https://ivoputzer.github.io/md-slides-template/PITCHME.pdf) · [PITCHME.pptx](https://ivoputzer.github.io/md-slides-template/PITCHME.pptx) · [releases](https://github.com/ivoputzer/md-slides-template/releases)
+# 👀  &nbsp;WHAT GETS SHIPPED?
+
+[GITHUB RELEASES](https://github.com/ivoputzer/md-slides-template/releases) (TXT · PDF · PPTX · SOURCES)
+
+GITHUB PAGES ( [HTML](https://ivoputzer.github.io/md-slides-template) · [PDF](https://ivoputzer.github.io/md-slides-template/PITCHME.pdf) · [PPTX](https://ivoputzer.github.io/md-slides-template/PITCHME.pptx))
+
+<!--
+Best part? It get's shipped in minutes once you push!
+-->
