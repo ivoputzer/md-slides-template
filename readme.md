@@ -46,7 +46,7 @@ git commit -m "Merges upstream changes from ivoputzer/md-slides-template"
 3. Remember to update instructions.
 4. Use your own template when creating new presentations 🎉
 
-Eventually consider submitting a [Pull Request](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests#about-pull-requests) to improve this project 😉 It'd be very much appreciated!
+Eventually consider submitting a [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) to improve this project 😉 It'd be very much appreciated!
 
 [gh_actions_badge]: https://img.shields.io/github/actions/workflow/status/ivoputzer/md-slides-template/md-slides.yml?branch=master&style=for-the-badge&logo=github
 [gh_issues_badge]: https://img.shields.io/github/issues/ivoputzer/md-slides-template?style=for-the-badge&logo=github
