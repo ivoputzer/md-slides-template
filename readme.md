@@ -74,20 +74,7 @@ author: Ivo von Putzer Reibegg
 ---
 ```
 
-Settings for the Marp CLI itself go into an optional [`.marprc.yml`][marp_config_url] at the root of the repository, which is picked up both locally and by the workflow:
-```yaml
-allowLocalFiles: true   # embed local images in pdf, pptx and png
-html: true              # allow raw html tags in markdown
-themeSet: ./themes      # load custom theme css files, use them via `theme: <name>`
-pdfNotes: true          # add speaker notes to the pdf as annotations
-pdfOutlines: true       # add pdf bookmarks from slides and headings
-bespoke:
-  progress: true        # progress bar in the html slides
-  transition: true      # slide transitions in the html slides
-```
-
-> [!NOTE]
-> Command line options win over both: the workflow always sets the output format and file, and overrides `url` and `image` (the open graph preview) to match your GitHub Pages site. Avoid `pdf`, `pptx`, `output`, `server`, `watch` or `preview` in `.marprc.yml`, as they would clash with the workflow.
+Settings for the Marp CLI itself go into an optional [`.marprc.yml`][marp_config_url] at the root of the repository, which is picked up both locally and by the workflow.
 
 ## Pull changes
 Setup `upstream` to whatever name you want
