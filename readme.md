@@ -1,8 +1,8 @@
 # md-slides-template
-![Github Actions Badge][gh_actions_badge]
-![Github Issues Badge][gh_issues_badge]
-![Github Pages Badge][gh_pages_badge]
-![Github Releases Badge][gh_releases_badge]
+[![Github Actions Badge][gh_actions_badge]][actions_url]
+[![Github Issues Badge][gh_issues_badge]][issues_url]
+[![Github Pages Badge][gh_pages_badge]][page_url]
+[![Github Releases Badge][gh_releases_badge]][releases_url]
 
 **Is used to deliver [Marp][marp_url] presentations quickly.** When you push to your default branch this workflow will render your slides, create a [release][releases_url] and [deploy][deployments_url] your [page][page_url] automatically after a [one-time setup](#setup).
 
@@ -117,6 +117,8 @@ Eventually consider submitting a [Pull Request](https://docs.github.com/en/pull-
 [gh_pages_badge]: https://img.shields.io/static/v1?style=for-the-badge&label=page&message=online&color=success&logo=github
 [gh_releases_badge]: https://img.shields.io/github/v/release/ivoputzer/md-slides-template?style=for-the-badge&logo=github
 [page_url]: https://ivoputzer.github.io/md-slides-template
+[actions_url]: https://github.com/ivoputzer/md-slides-template/actions/workflows/md-slides.yml
+[issues_url]: https://github.com/ivoputzer/md-slides-template/issues
 [releases_url]: https://github.com/ivoputzer/md-slides-template/releases
 [deployments_url]: https://github.com/ivoputzer/md-slides-template/deployments
 [marp_url]: https://marp.app
