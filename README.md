@@ -9,8 +9,8 @@
 
 This template follows the `PITCHME.md` convention introduced by GitPitch.
 
-> [!TIP]
-> **GitPitch in a nutshell:** GitPitch was a service that turned any git repository containing a `PITCHME.md` file into an online slideshow. Slides were written in plain markdown and versioned alongside your code. It was discontinued in 2021, but the idea lives on here: keep your deck in `PITCHME.md`, push, and let Marp and GitHub Actions do the rest 🚀
+> [!NOTE]
+> (**GitPitch**)[https://github.com/gitpitch/gitpitch] was a service that turned any git repository containing a `PITCHME.md` file into an online slideshow. Slides were written in plain markdown and versioned alongside your code. It was discontinued in 2021, but the idea lives on here: keep your deck in `PITCHME.md`, push, and let Marp and GitHub Actions do the rest 🚀
 
 ## Instructions
 1. Navigate to the main page of this template repository.
@@ -30,7 +30,7 @@ GitHub Pages has to be enabled once per repository, otherwise the `pages` job fa
    ![Use GitHub Actions](data/use-github-actions.png)
 3. Push a commit or re-run the workflow from the **Actions** tab (**md-slides → Run workflow**).
 
-> [!NOTE]
+> [!TIP]
 > Repositories created from a template have GitHub Actions enabled by default. If yours doesn't (e.g. a fork or an organization policy), enable them under **Settings → Actions → General**. The workflow declares its own `permissions`, so the default read-only `GITHUB_TOKEN` setting can stay as it is, unless your organization restricts it.
 
 ## How it works
