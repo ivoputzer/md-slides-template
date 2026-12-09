@@ -35,6 +35,9 @@ GitHub Pages has to be enabled once per repository, otherwise the `pages` job fa
    ![Use GitHub Actions](data/use-github-actions.png)
 3. Push a commit or re-run the workflow from the **Actions** tab (**md-slides → Run workflow**).
 
+> [!NOTE]
+> Repositories created from a template have GitHub Actions enabled by default. If yours doesn't (e.g. a fork or an organization policy), enable them under **Settings → Actions → General**. The workflow declares its own `permissions`, so the default read-only `GITHUB_TOKEN` setting can stay as it is, unless your organization restricts it.
+
 ## How it works
 The `md-slides` workflow runs on every push to any branch, and manually via **Run workflow** (where you can pick the branch).
 
@@ -52,9 +55,6 @@ Install the [Marp for VS Code][marp_vscode_url] extension for a live side-by-sid
 npx @marp-team/marp-cli@latest --preview --watch pitchme.md
 npx @marp-team/marp-cli@latest --pdf --allow-local-files pitchme.md
 ```
-
-> [!NOTE]
-> Repositories created from a template have GitHub Actions enabled by default. If yours doesn't (e.g. a fork or an organization policy), enable them under **Settings → Actions → General**. The workflow declares its own `permissions`, so the default read-only `GITHUB_TOKEN` setting can stay as it is, unless your organization restricts it.
 
 ## Pull changes
 Setup `upstream` to whatever name you want
