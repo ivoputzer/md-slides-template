@@ -66,10 +66,11 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
         GH_REPO: ${{ github.repository }}
-        TAG: ${{ github.run_number }}
-        ASSET: ${{ github.event.repository.name }}.v${{ github.run_number }}
+        TAG: ${{ github.run_attempt == '1' && github.run_number || format('{0}.{1}', github.run_number, github.run_attempt) }}
+        REPO_NAME: ${{ github.event.repository.name }}
         NOTES: ${{ github.event.head_commit.message || format('manual run by @{0}', github.actor) }}
       run: |
+        ASSET="$REPO_NAME.v$TAG"
         cp PITCHME.pdf "$ASSET.pdf"
         cp PITCHME.pptx "$ASSET.pptx"
         gh release create "$TAG" "$ASSET.pdf" "$ASSET.pptx" \
