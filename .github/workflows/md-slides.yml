@@ -15,7 +15,7 @@ jobs:
         node-version: lts/*
     - name: Build pdf
       run: |
-        npx @marp-team/marp-cli pitchme.md --pdf --allow-local-files --output ${{ github.sha }}.pdf
+        npx @marp-team/marp-cli@latest pitchme.md --pdf --allow-local-files --output ${{ github.sha }}.pdf
     - name: Save pdf
       uses: actions/upload-artifact@v7
       with:
@@ -23,7 +23,7 @@ jobs:
         path: ${{ github.sha }}.pdf
     - name: Build pptx
       run: |
-        npx @marp-team/marp-cli pitchme.md --pptx --allow-local-files --output ${{ github.sha }}.pptx
+        npx @marp-team/marp-cli@latest pitchme.md --pptx --allow-local-files --output ${{ github.sha }}.pptx
     - name: Save pptx
       uses: actions/upload-artifact@v7
       with:
@@ -51,7 +51,7 @@ jobs:
         node-version: lts/*
     - name: Build png
       run: |
-        npx @marp-team/marp-cli pitchme.md --allow-local-files --output ${{ github.sha }}.png --image png
+        npx @marp-team/marp-cli@latest pitchme.md --allow-local-files --output ${{ github.sha }}.png --image png
     - name: Save png
       uses: actions/upload-artifact@v7
       with:
@@ -59,7 +59,7 @@ jobs:
         path: ${{ github.sha }}.png
     - name: Build html
       run: |
-        npx @marp-team/marp-cli pitchme.md --output index.html --url "https://${GITHUB_REPOSITORY%/*}.github.io/${GITHUB_REPOSITORY#*/}/" --og-image "https://${GITHUB_REPOSITORY%/*}.github.io/${GITHUB_REPOSITORY#*/}/${{ github.sha}}.png"
+        npx @marp-team/marp-cli@latest pitchme.md --output index.html --url "https://${GITHUB_REPOSITORY%/*}.github.io/${GITHUB_REPOSITORY#*/}/" --og-image "https://${GITHUB_REPOSITORY%/*}.github.io/${GITHUB_REPOSITORY#*/}/${{ github.sha}}.png"
     - name: Deploy
       run: |
         git config user.name ${{ github.event.pusher.name }}
