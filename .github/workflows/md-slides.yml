@@ -44,6 +44,7 @@ jobs:
       run: |
         npx @marp-team/marp-cli@latest PITCHME.md --output dist/site/index.html --url "$PAGE_URL" --og-image "$PAGE_URL${{ github.sha }}.png"
         cp -r data dist/site/data
+        cp dist/PITCHME.pdf dist/PITCHME.pptx dist/site/
     - name: Save slides
       uses: actions/upload-artifact@v7
       with:
