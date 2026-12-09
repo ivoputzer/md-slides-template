@@ -19,11 +19,11 @@ This template follows the `PITCHME.md` convention introduced by GitPitch.
 
 ## Instructions
 1. Navigate to the main page of this template repository.
-2. Above the file list, click **Use this template**.
+2. Above the file list, click **Use this template → Create a new repository**.
 
    ![Use this template](data/use-this-template.png)
 3. Select the owner account and name your repository.
-4. Click **Create repository from template**.
+4. Click **Create repository**.
 
 These steps will bootstrap your presentation using this template.
 
