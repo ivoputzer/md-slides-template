@@ -89,27 +89,28 @@ And there's many customizations you can apply so your slide deck stays yours!
 
 ---
 
+
+# WHAT GETS SHIPPED? 📦
+
+[GITHUB RELEASES](https://github.com/ivoputzer/md-slides-template/releases) (TXT · PDF · PPTX · SOURCES)
+
+GITHUB PAGES ( [HTML](https://ivoputzer.github.io/md-slides-template) · [PDF](https://ivoputzer.github.io/md-slides-template/PITCHME.pdf) · [PPTX](https://ivoputzer.github.io/md-slides-template/PITCHME.pptx))
+
+<!--
+It's all there on GitHub Releases and, GitHub pages, and the website is already your online deck ready to use, with presenter notes and dual screens.
+-->
+
+---
+
 ![bg left](data/typing.webp)
 
 <!-- _class: invert lead -->
 
 # PUSH
 # DEPLOY
-# TALK 🎙️
+# PRESENT
 
-<!--
-Best part? It get's shipped in minutes once you push!
--->
-
----
-
-
-# 👀  &nbsp;WHAT GETS SHIPPED?
-
-[GITHUB RELEASES](https://github.com/ivoputzer/md-slides-template/releases) (TXT · PDF · PPTX · SOURCES)
-
-GITHUB PAGES ( [HTML](https://ivoputzer.github.io/md-slides-template) · [PDF](https://ivoputzer.github.io/md-slides-template/PITCHME.pdf) · [PPTX](https://ivoputzer.github.io/md-slides-template/PITCHME.pptx))
-
+> AND HAVE FUN 😉
 <!--
 Best part? It get's shipped in minutes once you push!
 -->
