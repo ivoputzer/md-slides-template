@@ -15,7 +15,7 @@ This template follows the `PITCHME.md` convention introduced by GitPitch.
 | `---` horizontal slide separator | `---` slide separator |
 | `+++` vertical slide separator | not supported, slides are linear |
 | `Note:` speaker notes | `<!-- html comments -->` speaker notes |
-| `PITCHME.yaml` settings (theme, slide numbers, …) | front-matter [directives][marp_directives_url] in `pitchme.md` (`theme`, `paginate`, …) |
+| `PITCHME.yaml` settings (theme, slide numbers, …) | front-matter [directives][marp_directives_url] in `pitchme.md` (`theme`, `paginate`, …) and an optional `.marprc.yml`, see [configure](#configure) |
 
 ## Instructions
 1. Navigate to the main page of this template repository.
@@ -56,6 +56,38 @@ npx @marp-team/marp-cli@latest --preview --watch pitchme.md
 npx @marp-team/marp-cli@latest --pdf --allow-local-files pitchme.md
 ```
 
+## Configure
+Most settings belong to the deck itself, as front-matter [directives][marp_directives_url] at the top of `pitchme.md`:
+```yaml
+---
+marp: true
+theme: uncover          # default, gaia or uncover
+paginate: true          # slide numbers
+header: md-slides       # shown on every slide
+footer: '@ivoputzer'
+size: 16:9              # or 4:3
+math: katex             # or mathjax
+title: md-slides-template           # html title, pdf and pptx metadata
+description: an example slide deck  # html meta and og description
+author: Ivo von Putzer Reibegg
+---
+```
+
+Settings for the Marp CLI itself go into an optional [`.marprc.yml`][marp_config_url] at the root of the repository, which is picked up both locally and by the workflow:
+```yaml
+allowLocalFiles: true   # embed local images in pdf, pptx and png
+html: true              # allow raw html tags in markdown
+themeSet: ./themes      # load custom theme css files, use them via `theme: <name>`
+pdfNotes: true          # add speaker notes to the pdf as annotations
+pdfOutlines: true       # add pdf bookmarks from slides and headings
+bespoke:
+  progress: true        # progress bar in the html slides
+  transition: true      # slide transitions in the html slides
+```
+
+> [!NOTE]
+> Command line options win over both: the workflow always sets the output format and file, and overrides `url` and `image` (the open graph preview) to match your GitHub Pages site. Avoid `pdf`, `pptx`, `output`, `server`, `watch` or `preview` in `.marprc.yml`, as they would clash with the workflow.
+
 ## Pull changes
 Setup `upstream` to whatever name you want
 ```bash
@@ -90,3 +122,4 @@ Eventually consider submitting a [Pull Request](https://docs.github.com/en/pull-
 [marp_url]: https://marp.app
 [marp_directives_url]: https://marpit.marp.app/directives
 [marp_vscode_url]: https://marketplace.visualstudio.com/items?itemName=marp-team.marp-vscode
+[marp_config_url]: https://github.com/marp-team/marp-cli#configuration-file
