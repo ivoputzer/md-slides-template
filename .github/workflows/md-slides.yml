@@ -8,7 +8,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  github_release:
+  releases:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -46,7 +46,7 @@ jobs:
           --target ${{ github.sha }} \
           --title PITCHME.md \
           --notes "$NOTES"
-  github_page:
+  pages:
     runs-on: ubuntu-latest
     permissions:
       contents: read
