@@ -8,79 +8,81 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  releases:
+  build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+      pages: read
     steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-node@v7
       with:
         node-version: lts/*
+    - name: Resolve page url
+      id: page
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null) \
+          || url="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
+        echo "url=${url%/}/" >> "$GITHUB_OUTPUT"
     - name: Build pdf
       run: |
-        npx @marp-team/marp-cli@latest pitchme.md --pdf --allow-local-files --output ${{ github.sha }}.pdf
-    - name: Save pdf
-      uses: actions/upload-artifact@v7
-      with:
-        name: ${{ github.sha }}.pdf
-        path: ${{ github.sha }}.pdf
+        npx @marp-team/marp-cli@latest pitchme.md --pdf --allow-local-files --output dist/pitchme.pdf
     - name: Build pptx
       run: |
-        npx @marp-team/marp-cli@latest pitchme.md --pptx --allow-local-files --output ${{ github.sha }}.pptx
-    - name: Save pptx
+        npx @marp-team/marp-cli@latest pitchme.md --pptx --allow-local-files --output dist/pitchme.pptx
+    - name: Build png
+      run: |
+        npx @marp-team/marp-cli@latest pitchme.md --allow-local-files --output dist/site/${{ github.sha }}.png --image png
+    - name: Build html
+      env:
+        PAGE_URL: ${{ steps.page.outputs.url }}
+      run: |
+        npx @marp-team/marp-cli@latest pitchme.md --output dist/site/index.html --url "$PAGE_URL" --og-image "$PAGE_URL${{ github.sha }}.png"
+        cp -r data dist/site/data
+    - name: Save slides
       uses: actions/upload-artifact@v7
       with:
-        name: ${{ github.sha }}.pptx
-        path: ${{ github.sha }}.pptx
+        name: slides
+        path: dist
+    - name: Save page
+      uses: actions/upload-pages-artifact@v5
+      with:
+        path: dist/site
+  releases:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: slides
     - name: Release
       env:
         GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
         TAG: ${{ github.run_number }}
         ASSET: ${{ github.event.repository.name }}.v${{ github.run_number }}
-        NOTES: ${{ github.event.head_commit.message }}
+        NOTES: ${{ github.event.head_commit.message || format('manual run by @{0}', github.actor) }}
       run: |
-        cp ${{ github.sha }}.pdf "$ASSET.pdf"
-        cp ${{ github.sha }}.pptx "$ASSET.pptx"
+        cp pitchme.pdf "$ASSET.pdf"
+        cp pitchme.pptx "$ASSET.pptx"
         gh release create "$TAG" "$ASSET.pdf" "$ASSET.pptx" \
           --target ${{ github.sha }} \
           --title PITCHME.md \
           --notes "$NOTES"
   pages:
+    needs: build
     runs-on: ubuntu-latest
     permissions:
-      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-    - uses: actions/checkout@v7
-    - uses: actions/setup-node@v7
-      with:
-        node-version: lts/*
-    - name: Configure pages
-      uses: actions/configure-pages@v6
-      id: pages
-    - name: Build png
-      run: |
-        npx @marp-team/marp-cli@latest pitchme.md --allow-local-files --output _site/${{ github.sha }}.png --image png
-    - name: Save png
-      uses: actions/upload-artifact@v7
-      with:
-        name: ${{ github.sha }}.png
-        path: _site/${{ github.sha }}.png
-    - name: Build html
-      env:
-        BASE_URL: ${{ steps.pages.outputs.base_url }}
-      run: |
-        npx @marp-team/marp-cli@latest pitchme.md --output _site/index.html --url "$BASE_URL/" --og-image "$BASE_URL/${{ github.sha }}.png"
-        cp -r data _site/data
-    - name: Upload pages artifact
-      uses: actions/upload-pages-artifact@v5
-      with:
-        path: _site
     - name: Deploy
       uses: actions/deploy-pages@v5
       id: deployment
