@@ -4,7 +4,7 @@
 ![Github Pages Badge][gh_pages_badge]
 ![Github Releases Badge][gh_releases_badge]
 
-**Is used to deliver [Marp][marp_url] presentations quickly.** When you push to `master` this workflow will render your slides, create a [release][releases_url] and [deploy][deployments_url] your [page][page_url] automatically without any additional configuration.
+**Is used to deliver [Marp][marp_url] presentations quickly.** When you push to your default branch this workflow will render your slides, create a [release][releases_url] and [deploy][deployments_url] your [page][page_url] automatically after a [one-time setup](#setup).
 
 This template follows the `PITCHME.md` convention introduced by GitPitch.
 
@@ -34,6 +34,17 @@ GitHub Pages has to be enabled once per repository, otherwise the `pages` job fa
 
    ![Use GitHub Actions](data/use-github-actions.png)
 3. Push a commit or re-run the workflow from the **Actions** tab (**md-slides → Run workflow**).
+
+## How it works
+The `md-slides` workflow runs on every push to any branch, and manually via **Run workflow** (where you can pick the branch).
+
+| Job | Runs on | Does |
+| --- | --- | --- |
+| `build` | every branch | renders `pitchme.md` to pdf, pptx, html and a png preview, and uploads them as the `slides` artifact |
+| `releases` | default branch only | creates a release with the pdf and pptx attached |
+| `pages` | default branch only | deploys the html slides to GitHub Pages, using the png as social preview image |
+
+On any other branch the workflow stops after `build`: download the `slides` artifact from the run summary to review your changes before merging.
 
 > [!NOTE]
 > Repositories created from a template have GitHub Actions enabled by default. If yours doesn't (e.g. a fork or an organization policy), enable them under **Settings → Actions → General**. The workflow declares its own `permissions`, so the default read-only `GITHUB_TOKEN` setting can stay as it is, unless your organization restricts it.
