@@ -3,6 +3,7 @@
 [![Github Issues Badge][gh_issues_badge]][issues_url]
 [![Github Pages Badge][gh_pages_badge]][page_url]
 [![Github Releases Badge][gh_releases_badge]][releases_url]
+[![License Badge][gh_license_badge]](LICENSE)
 
 **Is used to deliver [Marp][marp_url] presentations quickly.** When you push to your default branch this workflow will render your slides, create a [release][releases_url] and [deploy][deployments_url] your [page][page_url] automatically after a [one-time setup](#setup).
 
@@ -112,10 +113,11 @@ Eventually consider submitting a [Pull Request](https://docs.github.com/en/pull-
 ## License
 [0BSD](LICENSE): do whatever you want with it, no attribution required, so your presentations don't need to carry this license.
 
-[gh_actions_badge]: https://img.shields.io/github/actions/workflow/status/ivoputzer/md-slides-template/md-slides.yml?branch=main&style=for-the-badge&logo=github
-[gh_issues_badge]: https://img.shields.io/github/issues/ivoputzer/md-slides-template?style=for-the-badge&logo=github
-[gh_pages_badge]: https://img.shields.io/static/v1?style=for-the-badge&label=page&message=online&color=success&logo=github
-[gh_releases_badge]: https://img.shields.io/github/v/release/ivoputzer/md-slides-template?style=for-the-badge&logo=github
+[gh_actions_badge]: https://img.shields.io/github/actions/workflow/status/ivoputzer/md-slides-template/md-slides.yml?branch=main&style=for-the-badge
+[gh_issues_badge]: https://img.shields.io/github/issues/ivoputzer/md-slides-template?style=for-the-badge
+[gh_pages_badge]: https://img.shields.io/static/v1?style=for-the-badge&label=pages&message=online&color=success
+[gh_releases_badge]: https://img.shields.io/github/v/release/ivoputzer/md-slides-template?style=for-the-badge&label=releases
+[gh_license_badge]: https://img.shields.io/github/license/ivoputzer/md-slides-template?style=for-the-badge
 [page_url]: https://ivoputzer.github.io/md-slides-template
 [actions_url]: https://github.com/ivoputzer/md-slides-template/actions/workflows/md-slides.yml
 [issues_url]: https://github.com/ivoputzer/md-slides-template/issues
