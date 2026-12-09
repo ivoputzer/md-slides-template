@@ -92,7 +92,7 @@ git commit -m "Merges upstream changes from ivoputzer/md-slides-template"
 Eventually consider submitting a [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) to improve this project 😉 It'd be very much appreciated!
 
 ## License
-[0BSD](LICENSE): do whatever you want with it, no attribution required, so your presentations don't need to carry this license.
+[0BSD](LICENSE) → do whatever you want with it, no attribution required, so your presentations don't even need to carry this license! Shout-outs are more than welcome though 🚀
 
 [gh_actions_badge]: https://img.shields.io/github/actions/workflow/status/ivoputzer/md-slides-template/md-slides.yml?branch=main&style=for-the-badge
 [gh_issues_badge]: https://img.shields.io/github/issues/ivoputzer/md-slides-template?style=for-the-badge
