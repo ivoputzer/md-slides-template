@@ -28,18 +28,18 @@ jobs:
         echo "url=${url%/}/" >> "$GITHUB_OUTPUT"
     - name: Build pdf
       run: |
-        npx @marp-team/marp-cli@latest pitchme.md --pdf --allow-local-files --output dist/pitchme.pdf
+        npx @marp-team/marp-cli@latest PITCHME.md --pdf --allow-local-files --output dist/PITCHME.pdf
     - name: Build pptx
       run: |
-        npx @marp-team/marp-cli@latest pitchme.md --pptx --allow-local-files --output dist/pitchme.pptx
+        npx @marp-team/marp-cli@latest PITCHME.md --pptx --allow-local-files --output dist/PITCHME.pptx
     - name: Build png
       run: |
-        npx @marp-team/marp-cli@latest pitchme.md --allow-local-files --output dist/site/${{ github.sha }}.png --image png
+        npx @marp-team/marp-cli@latest PITCHME.md --allow-local-files --output dist/site/${{ github.sha }}.png --image png
     - name: Build html
       env:
         PAGE_URL: ${{ steps.page.outputs.url }}
       run: |
-        npx @marp-team/marp-cli@latest pitchme.md --output dist/site/index.html --url "$PAGE_URL" --og-image "$PAGE_URL${{ github.sha }}.png"
+        npx @marp-team/marp-cli@latest PITCHME.md --output dist/site/index.html --url "$PAGE_URL" --og-image "$PAGE_URL${{ github.sha }}.png"
         cp -r data dist/site/data
     - name: Save slides
       uses: actions/upload-artifact@v7
@@ -70,8 +70,8 @@ jobs:
         ASSET: ${{ github.event.repository.name }}.v${{ github.run_number }}
         NOTES: ${{ github.event.head_commit.message || format('manual run by @{0}', github.actor) }}
       run: |
-        cp pitchme.pdf "$ASSET.pdf"
-        cp pitchme.pptx "$ASSET.pptx"
+        cp PITCHME.pdf "$ASSET.pdf"
+        cp PITCHME.pptx "$ASSET.pptx"
         gh release create "$TAG" "$ASSET.pdf" "$ASSET.pptx" \
           --target ${{ github.sha }} \
           --title PITCHME.md \

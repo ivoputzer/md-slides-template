@@ -38,7 +38,7 @@ The `md-slides` workflow runs on every push to any branch, and manually via **Ru
 
 | Job | Runs on | Does |
 | --- | --- | --- |
-| `build` | every branch | renders `pitchme.md` to pdf, pptx, html and a png preview, and uploads them as the `slides` artifact |
+| `build` | every branch | renders `PITCHME.md` to pdf, pptx, html and a png preview, and uploads them as the `slides` artifact |
 | `releases` | default branch only | creates a release with the pdf and pptx attached |
 | `pages` | default branch only | deploys the html slides to GitHub Pages, using the png as social preview image |
 
@@ -47,12 +47,12 @@ On any other branch the workflow stops after `build`: download the `slides` arti
 ## Preview locally
 Install the [Marp for VS Code][marp_vscode_url] extension for a live side-by-side preview, or use the Marp CLI (requires Node.js and a Chromium based browser):
 ```bash
-npx @marp-team/marp-cli@latest --preview --watch pitchme.md
-npx @marp-team/marp-cli@latest --pdf --allow-local-files pitchme.md
+npx @marp-team/marp-cli@latest --preview --watch PITCHME.md
+npx @marp-team/marp-cli@latest --pdf --allow-local-files PITCHME.md
 ```
 
 ## Configure
-Most settings belong to the deck itself, as front-matter [directives][marp_directives_url] at the top of `pitchme.md`:
+Most settings belong to the deck itself, as front-matter [directives][marp_directives_url] at the top of `PITCHME.md`:
 ```yaml
 ---
 marp: true
