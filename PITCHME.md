@@ -16,6 +16,6 @@ This slide deck is made with ❤️ using [marp](https://marp.app), [releases](h
 
 ---
 
-![bg right](data/unsplash.jpg)
+![bg right](data/stairs.webp)
 
 #### images can be uploaded directly to the git repository
