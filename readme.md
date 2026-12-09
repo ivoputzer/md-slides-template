@@ -38,7 +38,7 @@ git commit -m "Merges upstream changes from ivoputzer/md-slides-template"
 
 Eventually consider submitting a [Pull Request](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests#about-pull-requests) to improve this project 😉 It'd be very much appreciated!
 
-[gh_actions_badge]: https://img.shields.io/github/workflow/status/ivoputzer/md-slides-template/markdown%20slides/master?style=for-the-badge&logo=github
+[gh_actions_badge]: https://img.shields.io/github/actions/workflow/status/ivoputzer/md-slides-template/md-slides.yml?branch=master&style=for-the-badge&logo=github
 [gh_issues_badge]: https://img.shields.io/github/issues/ivoputzer/md-slides-template?style=for-the-badge&logo=github
 [gh_pages_badge]: https://img.shields.io/static/v1?style=for-the-badge&label=page&message=online&color=success&logo=github
 [gh_releases_badge]: https://img.shields.io/github/v/release/ivoputzer/md-slides-template?style=for-the-badge&logo=github
