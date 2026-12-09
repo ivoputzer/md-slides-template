@@ -4,6 +4,9 @@ on:
     branches:
     - master
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   github_release:
     runs-on: ubuntu-latest
