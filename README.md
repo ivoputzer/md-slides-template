@@ -38,8 +38,8 @@ The `md-slides` workflow runs on every push to any branch, and manually via **Ru
 
 | Job | Runs on | Does |
 | --- | --- | --- |
-| `build` | every branch | renders `PITCHME.md` to pdf, pptx, html and a png preview, and uploads them as the `slides` artifact |
-| `releases` | default branch only | creates a release with the pdf and pptx attached |
+| `build` | every branch | renders `PITCHME.md` to pdf, pptx, html, speaker notes and a png preview, and uploads them as the `slides` artifact |
+| `releases` | default branch only | creates a release with the pdf, pptx and speaker notes attached |
 | `pages` | default branch only | deploys the html slides to GitHub Pages, using the png as social preview image |
 
 On any other branch the workflow stops after `build`: download the `slides` artifact from the run summary to review your changes before merging.

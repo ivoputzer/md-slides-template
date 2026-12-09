@@ -32,6 +32,9 @@ jobs:
     - name: Build pptx
       run: |
         npx @marp-team/marp-cli@latest PITCHME.md --pptx --allow-local-files --output dist/PITCHME.pptx
+    - name: Build notes
+      run: |
+        npx @marp-team/marp-cli@latest PITCHME.md --notes --output dist/PITCHME.txt
     - name: Build png
       run: |
         npx @marp-team/marp-cli@latest PITCHME.md --allow-local-files --output dist/site/${{ github.sha }}.png --image png
@@ -73,7 +76,8 @@ jobs:
         ASSET="$REPO_NAME.v$TAG"
         cp PITCHME.pdf "$ASSET.pdf"
         cp PITCHME.pptx "$ASSET.pptx"
-        gh release create "$TAG" "$ASSET.pdf" "$ASSET.pptx" \
+        cp PITCHME.txt "$ASSET.notes.txt"
+        gh release create "$TAG" "$ASSET.pdf" "$ASSET.pptx" "$ASSET.notes.txt" \
           --target ${{ github.sha }} \
           --title PITCHME.md \
           --notes "$NOTES"
