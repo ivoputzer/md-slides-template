@@ -9,6 +9,7 @@
 
 This template follows the `PITCHME.md` convention introduced by GitPitch.
 
+> [!NOTE]
 > **GitPitch in a nutshell:** GitPitch was a service that turned any git repository containing a `PITCHME.md` file into an online slideshow — slides were written in plain markdown and versioned alongside your code. It was discontinued in 2021, but the idea lives on here: keep your deck in `pitchme.md`, push, and let Marp and GitHub Actions do the rest.
 
 | GitPitch | Marp |
