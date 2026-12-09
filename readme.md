@@ -65,7 +65,7 @@ git remote add upstream https://github.com/ivoputzer/md-slides-template.git
 Merge changes from `upstream` into your own repository
 ```bash
 git fetch --all
-git checkout upstream/master .github/workflows/md-slides.yml
+git checkout upstream/main .github/workflows/md-slides.yml
 git commit -m "Merges upstream changes from ivoputzer/md-slides-template"
 ```
 
@@ -80,7 +80,7 @@ Eventually consider submitting a [Pull Request](https://docs.github.com/en/pull-
 ## License
 [0BSD](LICENSE): do whatever you want with it, no attribution required, so your presentations don't need to carry this license.
 
-[gh_actions_badge]: https://img.shields.io/github/actions/workflow/status/ivoputzer/md-slides-template/md-slides.yml?branch=master&style=for-the-badge&logo=github
+[gh_actions_badge]: https://img.shields.io/github/actions/workflow/status/ivoputzer/md-slides-template/md-slides.yml?branch=main&style=for-the-badge&logo=github
 [gh_issues_badge]: https://img.shields.io/github/issues/ivoputzer/md-slides-template?style=for-the-badge&logo=github
 [gh_pages_badge]: https://img.shields.io/static/v1?style=for-the-badge&label=page&message=online&color=success&logo=github
 [gh_releases_badge]: https://img.shields.io/github/v/release/ivoputzer/md-slides-template?style=for-the-badge&logo=github
