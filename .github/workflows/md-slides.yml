@@ -13,17 +13,6 @@ jobs:
     - uses: actions/setup-node@v7
       with:
         node-version: lts/*
-    - name: Release
-      uses: actions/create-release@v1
-      id: create_release
-      env:
-        GITHUB_TOKEN: ${{ github.token }}
-      with:
-        tag_name: ${{ github.run_number }}
-        release_name: PITCHME.md
-        body: ${{ github.event.head_commit.message }}
-        draft: false
-        prerelease: false
     - name: Build pdf
       run: |
         npx @marp-team/marp-cli pitchme.md --pdf --allow-local-files --output ${{ github.sha }}.pdf
@@ -32,16 +21,6 @@ jobs:
       with:
         name: ${{ github.sha }}.pdf
         path: ${{ github.sha }}.pdf
-    - name: Upload pdf
-      uses: actions/upload-release-asset@v1
-      id: upload_pdf
-      env:
-        GITHUB_TOKEN: ${{ github.token }}
-      with:
-        upload_url: ${{ steps.create_release.outputs.upload_url }}
-        asset_path: ${{ github.sha }}.pdf
-        asset_name: ${{ github.repository }}.v${{ github.run_number }}.pdf
-        asset_content_type: application/pdf
     - name: Build pptx
       run: |
         npx @marp-team/marp-cli pitchme.md --pptx --allow-local-files --output ${{ github.sha }}.pptx
@@ -50,16 +29,19 @@ jobs:
       with:
         name: ${{ github.sha }}.pptx
         path: ${{ github.sha }}.pptx
-    - name: Upload pptx
-      uses: actions/upload-release-asset@v1
-      id: upload_pptx
+    - name: Release
       env:
-        GITHUB_TOKEN: ${{ github.token }}
-      with:
-        upload_url: ${{ steps.create_release.outputs.upload_url }}
-        asset_path: ${{ github.sha }}.pptx
-        asset_name: ${{ github.repository }}.v${{ github.run_number }}.pptx
-        asset_content_type: application/vnd.openxmlformats-officedocument.presentationml.presentation
+        GH_TOKEN: ${{ github.token }}
+        TAG: ${{ github.run_number }}
+        ASSET: ${{ github.event.repository.name }}.v${{ github.run_number }}
+        NOTES: ${{ github.event.head_commit.message }}
+      run: |
+        cp ${{ github.sha }}.pdf "$ASSET.pdf"
+        cp ${{ github.sha }}.pptx "$ASSET.pptx"
+        gh release create "$TAG" "$ASSET.pdf" "$ASSET.pptx" \
+          --target ${{ github.sha }} \
+          --title PITCHME.md \
+          --notes "$NOTES"
   github_page:
     runs-on: ubuntu-latest
     steps:
